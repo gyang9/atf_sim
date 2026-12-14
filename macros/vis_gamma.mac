@@ -1,0 +1,20 @@
+/atf/det/conv1Mat G4_W
+/atf/det/conv1Thick 6 mm
+/atf/det/convRadius 15 mm
+/atf/det/conv2Mat none
+/atf/det/sampleOn true
+/atf/det/sampleMat Diamond
+/atf/det/sampleDist 60 mm
+/atf/det/sampleAngle 0 deg
+/atf/det/sampleSize 12 mm
+/atf/det/scoreR 300 mm
+/run/initialize
+/vis/open RayTracer
+/vis/drawVolume
+/vis/rayTracer/column 1000
+/vis/rayTracer/row 750
+/vis/rayTracer/span 32 deg
+/vis/rayTracer/eyePosition 0.15 0.11 0.19 m
+/vis/rayTracer/target 0 0 0.03 m
+/vis/rayTracer/lightDirection -0.4 -0.5 -0.6
+/vis/rayTracer/trace out/geom_gamma.jpg

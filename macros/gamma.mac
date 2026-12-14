@@ -1,0 +1,21 @@
+# ATF gamma mode: 10 MeV e- on tungsten radiator, source-term (no sample)
+/atf/det/conv1Mat G4_W
+/atf/det/conv1Thick 6 mm
+/atf/det/convRadius 15 mm
+/atf/det/conv2Mat none
+/atf/det/sampleOn false
+/atf/det/scoreR 300 mm
+/run/initialize
+/process/em/fluo true
+/process/em/auger true
+# electron beam, 5 mm FWHM spot (sigma = 2.12 mm)
+/gps/particle e-
+/gps/ene/type Mono
+/gps/ene/mono 10 MeV
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0 0 -20 mm
+/gps/pos/sigma_r 2.12 mm
+/gps/direction 0 0 1
+/run/printProgress 200000
+/run/beamOn 2000000

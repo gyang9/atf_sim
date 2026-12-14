@@ -1,0 +1,22 @@
+# Trajectory logging run (neutron mode) - use THREADS=1 TRAJFILE=... TRAJMAX=600
+# (neutrons are rare, ~1.5 per 100 e-, so 40 events is not enough to see any)
+/atf/det/conv1Mat G4_W
+/atf/det/conv1Thick 5 mm
+/atf/det/convRadius 15 mm
+/atf/det/conv2Mat G4_Be
+/atf/det/conv2Thick 20 mm
+/atf/det/sampleOn true
+/atf/det/sampleMat Diamond
+/atf/det/sampleDist 100 mm
+/atf/det/sampleAngle 90 deg
+/atf/det/sampleSize 10 mm
+/atf/det/scoreR 300 mm
+/run/initialize
+/gps/particle e-
+/gps/ene/mono 75 MeV
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0 0 -20 mm
+/gps/pos/sigma_r 2.12 mm
+/gps/direction 0 0 1
+/run/beamOn 600

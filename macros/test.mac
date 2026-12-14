@@ -1,0 +1,12 @@
+/atf/det/conv1Mat G4_W
+/atf/det/conv1Thick 6 mm
+/atf/det/sampleOn false
+/run/initialize
+/gps/particle e-
+/gps/ene/mono 10 MeV
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0 0 -20 mm
+/gps/pos/sigma_r 2.12 mm
+/gps/direction 0 0 1
+/run/beamOn 20000

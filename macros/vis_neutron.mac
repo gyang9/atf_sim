@@ -1,0 +1,21 @@
+# RayTracer render of the neutron-mode geometry (headless JPEG)
+/atf/det/conv1Mat G4_W
+/atf/det/conv1Thick 5 mm
+/atf/det/convRadius 15 mm
+/atf/det/conv2Mat G4_Be
+/atf/det/conv2Thick 20 mm
+/atf/det/sampleOn true
+/atf/det/sampleMat Diamond
+/atf/det/sampleDist 100 mm
+/atf/det/sampleAngle 90 deg
+/atf/det/sampleSize 12 mm
+/atf/det/scoreR 300 mm
+/run/initialize
+/vis/open RayTracer
+/vis/rayTracer/column 900
+/vis/rayTracer/row 700
+/vis/rayTracer/target 0 0 20 mm
+/vis/rayTracer/eyePosition 200 130 240 mm
+/vis/rayTracer/lightDirection -0.3 -0.6 -0.7
+/vis/rayTracer/backgroundColour 1 1 1
+/vis/rayTracer/trace out/geom_neutron.jpg

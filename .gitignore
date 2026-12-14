@@ -1,0 +1,14 @@
+build/
+out/
+__pycache__/
+*.pyc
+
+# default output name when OUTFILE is not set
+atf_out.root
+atf_out.meta
+
+# latex
+*.aux
+*.log
+*.out
+*.synctex.gz

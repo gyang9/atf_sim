@@ -1,0 +1,19 @@
+# ATF neutron mode: 75 MeV e- on W(5mm) radiator + Be(20mm) photoneutron converter
+/atf/det/conv1Mat G4_W
+/atf/det/conv1Thick 5 mm
+/atf/det/convRadius 15 mm
+/atf/det/conv2Mat G4_Be
+/atf/det/conv2Thick 20 mm
+/atf/det/sampleOn false
+/atf/det/scoreR 300 mm
+/run/initialize
+/gps/particle e-
+/gps/ene/type Mono
+/gps/ene/mono 75 MeV
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0 0 -20 mm
+/gps/pos/sigma_r 2.12 mm
+/gps/direction 0 0 1
+/run/printProgress 200000
+/run/beamOn 10000000
