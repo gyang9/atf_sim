@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\ee}{$e^-$}
+\newcommand{\x}[1]{$\times 10^{#1}$}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\textbf{ATF Pulsed Neutron \& Gamma Source}}\\[0.4em]
+{\small 30 July 2026}
+\end{center}
+\vspace{0.4em}\hrule\vspace{1em}
+
+\section{Geometry}
+We fire electrons into the converter in Geant4 (11.2.2, QGSP\_BIC\_HP, high-precision neutrons, photonuclear on). Every particle that leaves the target is recorded as it crosses a thin sphere at 30\,cm, in energy and angle. All spectra below are counted per electron.
+
+The origin sits at the center of the radiator. The beam travels along $+z$. The polar angle $\theta$ is measured from $+z$: $0^\circ$ is straight downstream, $90^\circ$ is sideways, $180^\circ$ is straight back. This is the $\theta$ in every angular plot.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Part} & \textbf{Shape} & \textbf{Size} & \textbf{Material} & \textbf{Where} \\
+\midrule
+World & box & $2\times2\times2$\,m & vacuum & centered \\
+Radiator & disc, $r=15$\,mm & 6\,mm ($\gamma$) / 5\,mm (n) & tungsten & at origin \\
+Neutron converter & disc, $r=15$\,mm & 20\,mm & beryllium & behind the W \\
+Sample (optional) & cube & 10--12\,mm & diamond & $\gamma$: on axis; n: $90^\circ$, 10\,cm \\
+Scoring sphere & thin shell & $r=300$\,mm, full $4\pi$ & vacuum & centered \\
+Electron beam & Gaussian & 5\,mm FWHM & 10 / 75\,MeV & from $z=-20$\,mm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The electron hits the tungsten and radiates bremsstrahlung. In the neutron mode, those hard photons then knock neutrons out of the beryllium, which has a very low photoneutron threshold. Figures~\ref{fig:geomg} and~\ref{fig:geomn} show the exact geometry, drawn to scale, with real Geant4 tracks on top.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{geometry_gamma.png}
+\caption{Gamma mode. Left: full scale, from the beam to the 30\,cm sphere. Right: zoom on the tungsten radiator. The photons (orange) come off in a forward cone.}
+\label{fig:geomg}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{geometry_neutron.png}
+\caption{Neutron mode. Tungsten (5\,mm) plus beryllium (20\,mm), sample at $90^\circ$. The thick blue tracks are neutrons. They fly out in all directions, unlike the forward photon cone. That is why the sample sits at $90^\circ$.}
+\label{fig:geomn}
+\end{figure}
+
+\section{Gamma mode: 10\,MeV on tungsten}
+This mode makes intense MeV gammas and almost no neutrons. Normalized at the deck's 0.6\,$\mu$A average current (3.75\x{12}\,\ee/s):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Per electron} & \textbf{Rate} & \textbf{Deck} \\
+\midrule
+Photon yield & 1.155 & 4.3\x{12}\,$\gamma$/s & 1\x{12}--1\x{13} \\
+Photon mean energy & 1.45\,MeV & --- & --- \\
+Fast electrons & 0.128 & 4.8\x{11}/s & --- \\
+Residual neutrons & 4.0\x{-6} & 1.5\x{7}/s & ``minimal'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The photon rate matches the deck. The spectrum shows the tungsten K-fluorescence lines near 60--90\,keV and the 511\,keV annihilation line. The neutron background is about 290{,}000 times smaller than the photon rate. So the ``gamma only'' picture holds.
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.49\textwidth}\includegraphics[width=\textwidth]{energy_gamma.png}\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\includegraphics[width=\textwidth]{angular_gamma.png}\end{minipage}
+\caption{Gamma mode. Left: energy spectra of all species, per electron. Right: angular distributions. Photons peak forward. The dip at $90^\circ$ is self-absorption across the disc.}
+\label{fig:gamma}
+\end{figure}
+
+\section{Neutron mode: 75\,MeV on tungsten + beryllium}
+This mode makes fast neutrons by photonuclear reactions. Normalized at 1.2\,$\mu$A (200 bunches $\times$ 1\,nC $\times$ 6\,Hz $=$ 7.5\x{12}\,\ee/s), sample at 10\,cm:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Geant4} & \textbf{Deck estimate} \\
+\midrule
+Neutron yield & 1.49\x{-2}\,n/\ee & 1\x{-3}--1\x{-2} \\
+Total neutron source & 1.1\x{11}\,n/s & 8\x{9}--8\x{10} \\
+Flux at 10\,cm, $90^\circ$ & 8.2\x{7}\,n/cm$^2$/s & 6\x{6}--6\x{7} \\
+1-hour fluence & 3.0\x{11}\,n/cm$^2$ & 2\x{10}--2\x{11} \\
+8-hour fluence & 2.4\x{12}\,n/cm$^2$ & 1.6\x{11}--1.6\x{12} \\
+Neutron mean energy & 1.41\,MeV & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The neutron yield lands at the top of the deck's range. Every derived number sits about 1.4 times above the deck's conservative bracket. The neutron spectrum shows the classic evaporation peak near 1\,MeV, with a thermal tail.
+
+Neutrons come off almost isotropically. Photons come off forward. So moving the sample from forward to $90^\circ$ improves the neutron-to-gamma purity by about 100 times. This confirms the deck's $90^\circ$ choice.
+
+\begin{figure}[H]\centering
+\begin{minipage}{0.49\textwidth}\includegraphics[width=\textwidth]{energy_neutron.png}\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\includegraphics[width=\textwidth]{angular_neutron.png}\end{minipage}
+\caption{Neutron mode. Left: energy spectra. The neutron curve peaks near 1\,MeV. Right: angular distributions. The neutron curve is flat, i.e.\ isotropic. The photons are forward-peaked.}
+\label{fig:neutron}
+\end{figure}
+
+\end{document}
